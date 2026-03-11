@@ -1,0 +1,16 @@
+class Solution:
+    # Function to return the position of the first repeating element.
+    def firstRepeated(self, arr):
+        # Step 1: Count frequencies of all elements
+        counts = {}
+        for x in arr:
+            counts[x] = counts.get(x, 0) + 1
+            
+        # Step 2: Traverse again to find the first element with count > 1
+        for i in range(len(arr)):
+            if counts[arr[i]] > 1:
+                # Return 1-based index
+                return i + 1
+        
+        # If no repeating element is found
+        retur
